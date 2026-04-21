@@ -1,0 +1,87 @@
+STAGE 1 — ANCHOR PAPER SYNTHESIS
+Generated: 2026-04-17
+NotebookLM Notebook: GNSS AI - Reliability Assessment in Degraded Environments (8b4a2508)
+Note ID saved in NotebookLM: Stage 1 - Anchor Synthesis (f13afe2b)
+
+================================================================================
+
+### 1) RECURRING DEGRADED-ENVIRONMENT FAILURE FACTORS
+
+- Multipath effects: Reception of reflected/diffracted echoes causing pseudorange errors [papers 1-3]
+- NLOS reception: Only reflected signals received when direct path is obstructed [papers 2, 4, 5]
+- Urban canyons / High-density built environments: Tall dense buildings causing obstruction and complex reflection geometry [papers 1, 2, 5, 6]
+- Signal blockage / Limited satellite visibility: Reduced observable satellites weakening GDOP/PDOP [papers 1, 7, 8]
+- Low-cost hardware limitations: Poor antenna quality (smartphone linear polarization), receiver noise, clock drift [papers 9-11]
+- Atmospheric delays: Ionospheric and tropospheric effects introducing time-delay errors [papers 9, 12]
+
+================================================================================
+
+### 2) MAIN AI METHODS USED ACROSS PAPERS
+
+| Method | Paper | GNSS Problem Addressed |
+|--------|-------|----------------------|
+| Gradient Boosting Decision Tree (GBDT) | Sun et al. 2020 (GBDT classifier) + Sun et al. 2021 (ML GPS code phase) | Classify GPS signal reception (LOS/multipath/NLOS) and predict pseudorange error magnitude |
+| Multilayer Perceptron (MLP) / ANN | Li et al. 2024 (PPP-RTK MLP) | Detect NLOS signals and assign confidence weights to improve PPP-RTK stochastic model |
+| GA-BPNN (Genetic Algorithm optimized Back-Propagation NN) | Huang et al. 2025 (GA-BPNN smartphone) | Optimize dynamic smartphone positioning errors by mapping Doppler/PDOP/SPP to corrections |
+| Support Vector Machine (SVM) | Lyu & Gao 2020 (LOS/NLOS classifier) | Classify satellite visibility (LOS/NLOS) as inputs for 3D shadow matching |
+| CNN + Variational Mode Decomposition (VMD) | Anchor 7 (CNN-VMD NLOS smartphone) | Detect NLOS signals via CNN then decompose/correct low-frequency NLOS errors via VMD |
+| Particle Filter + Gaussian Mixture Model (GMM) | Gupta & Gao 2024 (reliable localization) | Track multimodal probability distributions for fault-robust localization and integrity monitoring |
+
+================================================================================
+
+### 3) MOST IMPORTANT RELIABILITY-RELATED FINDINGS
+
+Finding 1: Multi-feature classifiers vastly outperform single-feature thresholds
+- Relying solely on C/N0 is highly unreliable — NLOS signals can show high C/N0 due to reflection materials
+- Fusing C/N0 with pseudorange residuals, elevation angles, and Doppler yields much higher classification accuracy
+- Supported by: GBDT classifier paper + CNN-VMD NLOS paper
+
+Finding 2: Correcting/down-weighting NLOS signals is better than outright exclusion
+- Discarding NLOS signals degrades satellite geometry (PDOP spike), which can harm positioning worse than the NLOS error itself
+- Dynamically correcting pseudorange error or reducing signal weight yields superior 3D positioning accuracy
+- Supported by: ML GPS code phase paper + PPP-RTK MLP paper
+
+Finding 3: Particle filters with GMM likelihoods uniquely solve the multi-fault integrity problem
+- Traditional Kalman filters and RAIM fail when multiple satellites output faulty signals simultaneously
+- Particle filter with GMM likelihood captures multimodal uncertainty, enabling integrity monitoring
+- Supported by: Gupta & Gao 2024
+
+Finding 4: NLOS errors exhibit specific isolatable spectral frequencies
+- NLOS errors concentrate at ultra-low frequencies (~0.01 Hz) — detectable via FFT on double-difference observations
+- VMD can successfully isolate and remove these errors
+- Supported by: CNN-VMD NLOS smartphone paper
+
+================================================================================
+
+### 4) COMPARISON TABLE — UNIQUE CONTRIBUTION PER PAPER
+
+| Paper | Unique Contribution |
+|-------|-------------------|
+| GBDT classifier (Sun 2020) | GBDT + ray-tracing on 3D city models to classify LOS/multipath/NLOS signals |
+| Systematic Review (Anchor 8) | Comprehensive systematic evaluation aggregating ML models applied to GNSS across decades |
+| ML GPS code phase (Sun 2021) | Shifts from classification to directly PREDICTING pseudorange error magnitude via GBDT |
+| PPP-RTK MLP (Li 2024) | Integrates MLP classifications into novel stochastic weighting model for high-precision PPP-RTK |
+| GA-BPNN smartphone (Huang 2025) | Maps raw smartphone variables (Doppler/PDOP) directly to coordinate corrections via GA-optimized BPNN |
+| LOS/NLOS classifier (Lyu & Gao 2020) | SVM classification provides satellite inputs for 3D shadow matching seeded by Huber M-estimator |
+| CNN-VMD NLOS smartphone (Anchor 7) | Pioneers VMD + CNN to isolate and strip ~0.01 Hz NLOS errors from smartphone data |
+| Reliable localization (Gupta & Gao 2024) | Safety-critical integrity monitoring under MULTIPLE simultaneous faults via Particle Filter + GMM |
+
+================================================================================
+
+### 5) EXACT CLAIMS SUPPORTED BY MORE THAN ONE PAPER
+
+Claim 1: Traditional single-feature classification (C/N0 only) is fundamentally inadequate in urban canyons
+- Modern glass/steel buildings reflect signals with high strength, NLOS signals bypass C/N0 thresholds
+- Supporting: GBDT classifier, ML GPS code phase, LOS/NLOS classifier, CNN-VMD NLOS
+
+Claim 2: Excluding all detected NLOS/multipath signals can degrade satellite geometry and reduce accuracy
+- Urban canyons restrict satellite visibility — removing NLOS spikes PDOP and destabilizes position matrix
+- Supporting: GBDT classifier, ML GPS code phase, PPP-RTK MLP
+
+Claim 3: ML methods consistently outperform traditional statistical filters for non-Gaussian GNSS errors
+- GBDT/CNN/SVM/Particle Filters map nonlinear multipath/NLOS better than traditional physical/stochastic models
+- Supporting: Systematic Review, GA-BPNN smartphone, ML GPS code phase, reliable localization
+
+Claim 4: Smartphone GNSS suffers from distinct more severe hardware-induced degradation than geodetic receivers
+- Linear polarization, spherical reception, ~10 dB-Hz lower C/N0 — algorithms must be smartphone-specific
+- Supporting: GA-BPNN smartphone, CNN-VMD NLOS smartphone

@@ -1,0 +1,43 @@
+STAGE 2.5 — AI METHODS TO COURSE CONCEPTS MAPPING
+Generated: 2026-04-17
+NotebookLM Notebook: GNSS AI - Reliability Assessment in Degraded Environments (8b4a2508)
+Note ID saved in NotebookLM: Stage 2.5 - Course Concepts Map (0b280b38)
+
+================================================================================
+USE: This table becomes the dedicated "Course Concepts Applied" slide in the presentation
+and the conceptual framing paragraph in the Methods section of the paper.
+================================================================================
+
+| AI Method | Plain Terms | Course Concept Mapping | Why Suited to GNSS Problem |
+|-----------|------------|----------------------|---------------------------|
+| Gradient Boosting Decision Tree (GBDT) | Ensemble of weak decision trees built iteratively, minimizing errors via gradient descent | Classical ML — baseline contrast to deep learning models (Session 3) | Multi-feature fusion (C/N0 + pseudorange residuals + elevation) classifies signal types and predicts errors without overfitting |
+| Multilayer Perceptron (MLP) / ANN | Foundational NN with input/hidden/output layers learning nonlinear relationships via backpropagation | Neural Networks (Session 3) | Nonlinear classification maps complex multidimensional GNSS signal features to LOS/NLOS labels without rigid mathematical assumptions |
+| GA-BPNN (Genetic Algorithm + Back-Propagation NN) | Feedforward NN with weight optimization via genetic algorithm (simulates natural selection) | Neural Networks (Session 3) | GA global optimization avoids local minima when estimating rapidly changing smartphone GNSS errors in dynamic urban environments |
+| Support Vector Machine (SVM) | Supervised method finding optimal hyperplane boundary in high-dimensional feature space | Classical ML — baseline contrast to NNs and Transformers (Sessions 3 & 6) | Robust high-accuracy LOS/NLOS classification with limited noisy features from low-cost GNSS receivers and smartphones |
+| CNN + Variational Mode Decomposition (VMD) | CNN extracts local features via convolutional layers; VMD decomposes signal into frequency modes | Convolutional Neural Networks — CNNs (Session 3) | CNN detects NLOS signals; VMD precisely isolates ultra-low-frequency (~0.01 Hz) NLOS spectral components for targeted correction |
+| Particle Filter + Gaussian Mixture Model (GMM) | Probabilistic state filter tracking multiple weighted particle hypotheses with multimodal likelihood | Advanced Probabilistic State Estimation — complements Session 3 predictive networks | Tracks multiple position hypotheses simultaneously, mitigating concurrent satellite faults and enabling integrity monitoring |
+| MLP [this study] | Feedforward neural network — 3 hidden layers (64→32→16), ReLU activations, Dropout 0.2, Adam optimiser, binary cross-entropy loss | Neural Networks (Session 3) | Trained on 18,477 SDC2023 epochs; classifies epochs as high-error vs low-error using 11 epoch-level GNSS signal features; ROC-AUC 0.732; reduces median positioning error by 17% (3.18 m → 2.63 m) |
+| PINN [this study] | MLP backbone (identical architecture) augmented with a differentiable physics loss term: L = L_CE + 0.25 × MSE(predicted risk, elevation-weighted physics prior) | Physics-Informed Neural Networks — extends Session 3 | Physics prior encodes the elevation-uncertainty ratios measured in Fig 3 (below 15° = weight 4.0; 15–45° = weight 2.0; above 45° = weight 1.0), directly bridging dataset analysis into the learning objective; ROC-AUC 0.742; higher precision than baseline MLP (68.0% vs 67.4%) |
+| NotebookLM (this project) | AI assistant answering queries by searching and synthesizing only from user-uploaded documents | Retrieval-Augmented Generation — RAG (Session 8) | Rapidly synthesizes and cross-references recurring failure factors and AI methods across 13 highly technical GNSS papers |
+| 10-Stage AI Workflow (this project) | Structured sequence of interconnected AI tools where each stage output feeds the next | Agent-adjacent tool-chained pipeline (Session 9) | Systematic repeatable framework automating literature review, data analysis, ML experiment, and structured paper writing |
+
+================================================================================
+FRAMING PARAGRAPH FOR METHODS SECTION:
+
+The AI methods encountered in the GNSS reliability literature map directly onto
+the foundational concepts studied in this course. GBDT and SVM represent the
+classical machine learning foundations introduced in Session 3. MLP, GA-BPNN,
+and CNN represent the deep neural network families — feedforward networks and
+convolutional networks — also covered in Session 3. This project goes beyond
+literature survey: as an original empirical contribution, it trains both an MLP
+and a Physics-Informed Neural Network (PINN) directly on 24,636 SDC2023 epochs,
+directly applying Session 3 concepts to real-world GNSS signal data. The PINN
+extends the standard MLP architecture by embedding the elevation-dependent
+pseudorange uncertainty pattern characterised from Fig 3 (measured ratio: 3–5×
+higher below 15° than above 60°) as a differentiable physics constraint in the
+training loss — translating a dataset analysis finding directly into a model
+design decision. The project-level tooling applies course concepts at the workflow
+level: NotebookLM operates as a Retrieval-Augmented Generation (RAG) system as
+studied in Session 8, retrieving and synthesising evidence grounded exclusively
+in the uploaded anchor papers. The structured workflow mirrors the agent-adjacent,
+tool-chained pipeline architecture introduced in Session 9.

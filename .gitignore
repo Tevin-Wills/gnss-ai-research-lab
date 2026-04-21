@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large / sensitive files
+*.docx
+*.pptx
+precompute_data.py
+dataset/
+paper/
+
+# Deck2video build artefacts
+presentation/deck2video/
+presentation/*.mp4
+presentation/*.pptx
+presentation/generate_*.py
+presentation/compress_*.py
+presentation/html_to_doc.py
+presentation/visual_fix.py
+presentation/redesign2.py
+presentation/app.py
+presentation/presentation_guide.html
+presentation/presentation.html
+
+# Legacy
+outputs/course_concepts/
+outputs/literature_synthesis/stage7*

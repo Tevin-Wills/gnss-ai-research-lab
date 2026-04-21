@@ -1,0 +1,120 @@
+STAGE 5 — SECOND-TIER PAPER SYNTHESIS
+Generated: 2026-04-17
+NotebookLM Notebook: GNSS AI - Reliability Assessment in Degraded Environments (8b4a2508)
+Note ID saved in NotebookLM: Stage 5 - Second-Tier Synthesis (b21416ab)
+All 13 papers now indexed: 8 anchor + 5 second-tier
+
+================================================================================
+1) NON-AI BASELINE METHODS (what the second-tier papers add)
+================================================================================
+
+Pedestrian Dead Reckoning (PDR) + Factor Graph Optimization (FGO):
+  - PDR uses accelerometers/gyroscopes to estimate steps and heading without satellites
+  - FGO treats GNSS and PDR as separate probabilistic "factors" solved via nonlinear
+    least-squares — superior to standard Kalman Filters for sensor fusion
+  - Key value: provides a non-AI fallback when GNSS fails completely (tunnels, indoors)
+  - Source: PDR/GNSS integration paper
+
+Time-Difference (TD) Filtering:
+  - Uses Doppler observations (immune to cycle slips) integrated with SPP
+  - Smooths pseudoranges and predicts kinematic states without ML
+  - Source: PDR/GNSS integration paper
+
+================================================================================
+2) HISTORICAL FOUNDATIONS
+================================================================================
+
+Early supervised ML baselines (Yozevitch et al. 2016):
+  - C4.5 decision tree algorithm established that C/N0 thresholds alone are flawed
+  - Smooth modern building materials reflect signals so cleanly that NLOS signals
+    frequently present with HIGH C/N0 — the foundational motivation for multi-feature ML
+  - Introduced probabilistic LOS scoring (continuous confidence) vs binary classification
+  - Source: Robust GNSS LOS/NLOS Signal Classifier
+
+Android 7 (Nougat) 2016 inflection point:
+  - Before Android 7: researchers could only access basic NMEA PVT solutions
+  - After Android 7: raw GNSS measurements accessible to developers — enabled advanced ML
+  - This explains why most anchor papers appear from 2019 onwards
+  - Source: GNSS Smartphones Positioning review paper
+
+================================================================================
+3) URBAN GNSS GEOMETRY AND MAPPING METHODS
+================================================================================
+
+Enhanced Skymask + AARP (Azimuth Angle of Reflecting Plane):
+  - Instead of expensive 3D ray-tracing on every building surface, identifies AARP
+    using building boundaries and height — uses the law of reflection directly
+  - 90% reduction in computational load vs full ray-tracing
+  - Accuracy within 5 metres of full ray-tracing models
+  - Key for Discussion: frames real-time mobile deployment feasibility
+  - Source: 3D Mapping Aided GNSS paper
+
+================================================================================
+4) SIGNAL CLASSIFICATION DETAIL
+================================================================================
+
+PCA + ANFIS (Adaptive Neuro-Fuzzy Inference System):
+  - PCA reduces 9 raw GNSS features (including HDOP, VDOP, temporal RSS differences)
+    into 4 principal components before feeding to ANFIS
+  - ANFIS combines fuzzy logic and neural networks — hybrid approach
+  - Source: ANFIS GPS classification paper
+
+Second Derivative of Pseudorange:
+  - Over short time periods, the second derivative of pseudorange is significantly
+    noisier for NLOS signals than LOS — usable as a classification feature
+  - Source: ANFIS GPS classification paper
+
+Camera-Aided Ground Truth Labelling:
+  - Smartphone-mounted cameras aligned with 3D angular vectors to visually verify
+    satellite geometric visibility against the skyline
+  - Improved supervised training label quality
+  - Source: Robust GNSS LOS/NLOS Signal Classifier
+
+Hardware degradation details:
+  - Smartphone antennas are LINEARLY POLARIZED (geodetic antennas are circularly polarized)
+    — linearly polarized amplifies multipath absorption significantly
+  - Duty-cycling (battery-saving) causes carrier-phase discontinuities and unstable ML features
+  - These are hardware ceilings that algorithmic corrections cannot fully overcome
+  - Source: GNSS Smartphones Positioning review
+
+================================================================================
+5) DISCUSSION STRENGTHENERS — WHERE TO CITE EACH
+================================================================================
+
+3D Mapping / AARP paper:
+  → Cite in Discussion when acknowledging computational load and battery drain of
+    real-time ray-tracing on mobile devices. Present AARP as a practical future-work
+    alternative for lightweight deployment.
+
+ANFIS paper:
+  → Cite in future-work/Discussion when arguing for hybrid ML architectures.
+    PCA + ANFIS supports the case for feature compression + fuzzy-neural combinations
+    in complex multi-path environments.
+
+Robust LOS/NLOS Classifier (Yozevitch 2016):
+  → Cite in Discussion for practical implementation: ML classifiers outputting a
+    probabilistic confidence score appended as a custom NMEA string ($GPLOS)
+    for broader app compatibility.
+
+GNSS Smartphones review:
+  → Cite in Limitations: hardware bottlenecks (linear polarization, IPB) that cap the
+    ceiling of algorithmic correction regardless of ML sophistication.
+
+PDR/GNSS integration:
+  → Cite in future-work: AI-corrected GNSS must eventually couple with IMU via FGO
+    to survive complete signal outages (tunnels, deep indoors).
+
+================================================================================
+SUMMARY PARAGRAPH (for paper Discussion section)
+================================================================================
+By incorporating these five second-tier papers, the full 13-paper evidence base
+transitions from a purely algorithm-focused collection into a comprehensive,
+end-to-end systems engineering framework. While the anchor papers prove that deep
+learning architectures (CNNs, GBDTs, MLPs) can successfully map non-linear GNSS
+errors in urban canyons, the second-tier papers ground those algorithms in practical
+reality. They provide the historical context of Android API accessibility, highlight
+the physical hardware limitations of linearly polarized smartphone antennas, offer
+computationally lightweight alternatives to 3D ray-tracing, and introduce crucial
+non-AI fallbacks like PDR and Factor Graph Optimization. Together, the complete set
+supports a robust, feasible roadmap for transitioning AI-assisted GNSS reliability
+assessments from academic simulations into real-time smartphone applications.

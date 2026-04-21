@@ -1,0 +1,317 @@
+STAGE 9.5 — LIGHTWEIGHT EVALUATION OF AI-ASSISTED WORKFLOW QUALITY
+Generated: 2026-04-15
+Evaluator: Claude (Stage 9.5 — cross-check against anchor papers + figure review)
+
+================================================================================
+EVALUATION FRAMEWORK
+================================================================================
+Three checks:
+A) Key claims in the draft paper matched against the anchor paper synthesis (Stage 1)
+B) Figure references in the draft checked against actual figure captions (Stage 4)
+C) RQ answers in the Conclusion checked against the writing control sheet (Stage 6)
+
+================================================================================
+A) CLAIM VERIFICATION — Draft vs Stage 1 Anchor Synthesis
+================================================================================
+
+CLAIM 1: "GBDT achieves 89% three-class classification accuracy"
+  Draft location: Section 5.1.1; Section 7 (Conclusion, RQ3)
+  Source in Stage 1: "Finding 1 / Claim 1: GBDT classifier paper — 89% accuracy"
+  Stage 2 role map: "Most citable claim: ...achieves 89% classification accuracy,
+                     significantly outperforming single-feature thresholds"
+  VERDICT: VERIFIED. Number matches. Used correctly in Results context.
+
+CLAIM 2: "GA-BPNN reduces smartphone positioning error from 25 m to under 4 m"
+  Draft location: Section 5.3; Section 6.2; Section 7 (RQ3)
+  Source in Stage 1: "GA-BPNN smartphone — 25 m → 4 m"
+  Stage 2 role map: "Most citable claim: ...reduces dynamic smartphone 3D
+                     positioning error from ~25 m to under 4 m"
+  VERDICT: VERIFIED. Numbers match exactly. Correctly attributed to Huang 2025.
+
+CLAIM 3: "NLOS errors concentrate at ~0.01 Hz"
+  Draft location: Section 5.4 (CNN+VMD)
+  Source in Stage 1: "Finding 4: NLOS errors exhibit specific isolatable spectral
+                      frequencies — concentrate at ultra-low frequencies (~0.01 Hz)"
+  Stage 2 role map: "CNN-VMD — NLOS errors isolatable via VMD at ~0.01 Hz"
+  VERDICT: VERIFIED. Frequency value matches. Correctly attributed to Anchor 7.
+
+CLAIM 4: "Discarding NLOS signals degrades geometry — confirmed by 3 anchor papers"
+  Draft location: Section 6.1; also Section 1 (Introduction); Conclusion RQ4
+  Source in Stage 1: "Claim 2: Excluding all detected NLOS/multipath signals can
+                      degrade satellite geometry — Supporting: GBDT classifier,
+                      ML GPS code phase, PPP-RTK MLP"
+  Stage 6 control sheet: "Confirmed by 3 anchor papers independently"
+  VERDICT: VERIFIED. Three papers correctly named as [3, 5, 6] = Sun 2020, Sun 2021,
+           Li 2024. Citation numbers consistent throughout draft.
+
+CLAIM 5: "Particle filter + GMM handles multiple simultaneous satellite faults"
+  Draft location: Section 5.6; Section 2.3 (reliability definition)
+  Source in Stage 1: "Finding 3: Particle filters with GMM likelihoods uniquely
+                      solve the multi-fault integrity problem"
+  VERDICT: VERIFIED. Claim scope correct — paper is specific to multi-fault scenario.
+
+CLAIM 6: "Pseudorange uncertainty below 15° is 3-5× higher than above 60°"
+  Draft location: Section 4.3
+  Source: Stage 3 dataset inventory confirms elevation-dependent uncertainty bands;
+           Stage 4 figure captions (fig_03) describe this pattern.
+  VERDICT: VERIFIED. Consistent with precomputed data_pu_bands.csv percentile
+           analysis in precompute_data.py (lines 50-59).
+
+CLAIM 7: "Median error 2.9 m, 95th pct 6.7 m, max 29 m"
+  Draft location: Abstract; Section 4.1; Section 2.3; Section 7
+  Source: Stage 3 dataset inventory; Stage 6 writing control sheet (verbatim: "95th
+          percentile error (currently 6.7 m in the dataset)" and "up to 29 m")
+  VERDICT: VERIFIED. Statistics used consistently and correctly in all locations.
+
+CLAIM 8: "Sun et al. 2021 achieves 70% improvement in error prediction accuracy"
+  Draft location: Section 5.1.2
+  Source in Stage 1: "ML GPS code phase paper — 70% accuracy improvement"
+  Stage 2 role map: "Most citable claim: ...improves 3D positioning accuracy
+                     by over 70% in urban environments"
+  VERDICT: VERIFIED. Correctly attributed to Sun 2021.
+
+================================================================================
+B) FIGURE VERIFICATION — Draft references vs Stage 4 captions
+================================================================================
+
+Figure 1 (error distribution histogram):
+  Draft reference: Section 4.1 — "The 3D positioning error distribution...
+                   The median error is 2.9 metres... 95th percentile 6.7 m"
+  Stage 4 caption: "Fig 1 — WLS positioning error distribution... median 2.9 m,
+                    95th pct 6.7 m, long right tail to 29 m"
+  VERDICT: CONSISTENT. Draft describes the figure correctly without a direct
+           [Figure 1] callout — add explicit "(Figure 1)" reference in Section 4.1
+           paragraph 1 for academic format. FLAG FOR FINAL EDIT.
+
+Figure 2 (Cn0 vs elevation scatter):
+  Draft reference: Section 4.2 — "Analysis of the C/N0 versus elevation scatter
+                   for 10,000 randomly sampled observations"
+  Stage 4 caption: "Fig 2 — Cn0 vs SvElevation scatter, 10,000 sample,
+                    coloured by constellation (GPS/GLONASS/Galileo)"
+  VERDICT: CONSISTENT. Sample size matches (10,000). Add "(Figure 2)" callout.
+           FLAG FOR FINAL EDIT.
+
+Figure 3 (pseudorange uncertainty by elevation band):
+  Draft reference: Section 4.3 — "Grouping observations into five elevation bands...
+                   examining the distribution of pseudorange uncertainties"
+  Stage 4 caption: "Fig 3 — Pseudorange uncertainty box plots per elevation band,
+                    five bands: <15, 15-30, 30-45, 45-60, >60 degrees"
+  VERDICT: CONSISTENT. Five bands match. Add "(Figure 3)" callout. FLAG FOR FINAL EDIT.
+
+Figure 4 (Cn0 by constellation):
+  Draft reference: Section 4.4 — "Galileo exhibits a marginally higher median C/N0
+                   consistent with its newer signal design"
+  Stage 4 caption: "Fig 4 — Cn0 distribution histograms by constellation"
+  VERDICT: CONSISTENT. Galileo observation is qualitatively correct for newer signal
+           design. Add "(Figure 4)" callout.
+
+Figure 5 (dual panel — error vs Cn0 and error vs satellite count):
+  Draft reference: Section 4.4 — "error against mean C/N0 and satellite count...
+                   the satellite count relationship is cleaner and more relevant"
+  Also Section 6.1 — explicitly calls out "the satellite count panel"
+  Stage 4 caption: "Fig 5 — dual panel: left error vs Cn0_mean, right error vs sv_count"
+  VERDICT: CONSISTENT. Both panels correctly described. Add "(Figure 5, right panel)"
+           in Section 6.1 for clarity. FLAG FOR FINAL EDIT.
+
+================================================================================
+C) RQ ANSWER VERIFICATION — Conclusion vs Writing Control Sheet
+================================================================================
+
+RQ1 answer in draft conclusion:
+  "dense urban environmental factors — multipath, NLOS, limited satellite visibility
+   — combine with smartphone-specific hardware limitations (linear polarisation
+   antennas, duty-cycling) to produce compounding degradation. The dataset confirms
+   this empirically: positioning errors reach 29 metres..."
+  Control sheet RQ1: "How do dense urban environmental factors and specific smartphone
+                      hardware limitations (linearly polarised antennas, duty-cycling)
+                      combine to degrade GNSS reliability..."
+  VERDICT: DIRECTLY ANSWERS. All specified degradation sources addressed. Data cited.
+
+RQ2 answer in draft conclusion:
+  "C/N0 alone is deceptively insufficient for signal quality assessment...
+   This finding...is confirmed independently by four anchor papers..."
+  Control sheet RQ2: "Why are traditional single-feature metrics (C/N0 alone)...
+                      fundamentally insufficient for robust LOS/NLOS classification?"
+  VERDICT: DIRECTLY ANSWERS. Four papers cited. Mechanism (glass reflection) explained.
+
+RQ3 answer in draft conclusion:
+  "GBDT achieves 89% three-class classification accuracy and 70% improvement in
+   direct error prediction; GA-BPNN reduces smartphone positioning error from
+   25 m to under 4 m; CNN+VMD isolates NLOS spectral components at 0.01 Hz..."
+  Control sheet RQ3: "To what extent do multi-feature ML architectures (GBDT,
+                      CNN+VMD, GA-BPNN) outperform traditional stochastic and
+                      geometric filters..."
+  VERDICT: DIRECTLY ANSWERS. All three named architectures quantified. Consistent.
+
+RQ4 answer in draft conclusion:
+  "AI-based correction and stochastic down-weighting preserve PDOP and produce
+   superior outcomes compared with signal exclusion. Three anchor papers [3, 5, 6]
+   independently confirm this finding..."
+  Control sheet RQ4: "How does active correction or down-weighting of NLOS signals
+                      via AI — rather than outright exclusion — preserve satellite
+                      geometry (PDOP) and improve...reliability?"
+  VERDICT: DIRECTLY ANSWERS. PDOP preservation explicitly named. Three papers cited.
+
+================================================================================
+D) CONTRIBUTION STATEMENT CHECK
+================================================================================
+
+Control sheet contribution statement:
+  "This project demonstrates that in dense urban environments, simply discarding
+  detected NLOS signals is counterproductive because it dangerously degrades
+  satellite geometry and spikes the PDOP worse than the initial error. By
+  synthesising a 685,000-observation dataset with recent literature, it proves that
+  AI models can look past deceptive smartphone hardware outputs — such as artificially
+  high C/N0 caused by smooth glass building reflections — to actively isolate and
+  correct the underlying pseudorange error..."
+
+Draft conclusion paragraph 7.2:
+  Reproduces this verbatim. CHECK CONFIRMED.
+
+================================================================================
+E) ISSUES FLAGGED FOR FINAL EDIT (Stage 10)
+================================================================================
+
+ISSUE 1 (Minor): No explicit "(Figure N)" callouts in the draft paper body.
+  Academic convention requires direct figure references at the point where each
+  figure is described. Add "(Figure 1)" through "(Figure 5)" in Section 4 at the
+  appropriate sentences.
+  Impact: Cosmetic/format only. Content is correct.
+
+ISSUE 2 (Minor): Some reference entries have "[Author redacted]" placeholders
+  for second-tier papers (references 7, 8, 10, 11, 12, 13). The paper shorthand
+  (Anchor 7, Anchor 8, etc.) is used consistently in the text. For submission,
+  these must be filled with the actual paper authors and titles.
+  Impact: Completeness only. Not a content error.
+
+ISSUE 3 (Minor): Table 1 in Section 3.2 uses ASCII table format. For Word/PDF
+  submission, this should be formatted as a proper table.
+  Impact: Format only.
+
+ISSUE 4 (Minor): Word count. Target was 4,700 words; estimated actual is ~4,600–4,900.
+  Should be within the 4,500–6,000 word target. Within range.
+  Impact: None.
+
+ISSUE 5 (Content check): Section 6.1 states "three anchor papers" confirm correction
+  superiority: [3, 5, 6] = Sun 2020, Sun 2021, Li 2024. Stage 1 synthesis states:
+  "Supporting: GBDT classifier, ML GPS code phase, PPP-RTK MLP" — these map to
+  Sun 2020 [3], Sun 2021 [5], Li 2024 [6]. Reference numbers consistent with
+  reference list order. VERIFIED.
+
+ISSUE 6 (Verify): The draft uses reference [5] for both "Sun 2021" (ML GPS code
+  phase) and "Huang 2025" (GA-BPNN). CONFLICT — two distinct papers assigned to [5].
+  ACTION REQUIRED: In the reference list, Sun 2021 should be [3] (appears earlier),
+  and Huang 2025 should be [5]. Check all Section 5 citations. The in-text
+  citations [3], [4], [5], [6] may need renumbering once reference ordering is
+  confirmed against insertion order.
+  Impact: This is a reference numbering inconsistency — flag for Stage 10 resolution.
+
+================================================================================
+G) ML EXPERIMENT CLAIM VERIFICATION — Section 6 (Original Experimental Results)
+================================================================================
+
+SOURCE OF TRUTH: outputs/evaluation/ml_results.txt (generated by ml_experiment.py)
+
+CLAIM G1: "MLP achieves ROC-AUC 0.732 and 67.1% accuracy"
+  Draft location: Abstract; Section 6.1; Conclusion RQ3
+  ml_results.txt: "Accuracy 0.6709 ... ROC-AUC 0.7316"
+  VERDICT: VERIFIED. 67.1% rounds from 0.6709. 0.732 rounds from 0.7316.
+           Used correctly in all locations.
+
+CLAIM G2: "PINN achieves ROC-AUC 0.742 and higher precision (68.0%)"
+  Draft location: Abstract; Section 6.2; Conclusion RQ3
+  ml_results.txt: "Precision 0.6802 ... ROC-AUC 0.7421"
+  VERDICT: VERIFIED. 68.0% rounds from 0.6802. 0.742 rounds from 0.7421.
+           PINN correctly stated to have higher precision than MLP (67.4%).
+
+CLAIM G3: "Filtering reduces median error by 17% — from 3.18 m to 2.63 m"
+  Draft location: Abstract; Section 6.3; Conclusion RQ4
+  ml_results.txt: "MLP retained: median=2.63  reduction=+17.5%"
+                  "PINN retained: median=2.64  reduction=+17.0%"
+  VERDICT: VERIFIED. 17% is accurate for both models. 3.18 m baseline confirmed.
+           Draft correctly uses 2.63 m (MLP) as the representative value.
+
+CLAIM G4: "95th percentile compressed from 8.11 m to 5.73 m"
+  Draft location: Abstract; Section 6.3
+  ml_results.txt: "Baseline p95=8.11  MLP p95=5.73  PINN p95=5.72"
+  VERDICT: VERIFIED. Numbers match exactly. MLP and PINN produce essentially
+           identical p95 improvement (within 0.01 m).
+
+CLAIM G5: "PINN physics weights: below 15° → 4.0; 15–45° → 2.0; above 45° → 1.0"
+  Draft location: Section 3.4 (ML Experiment Design)
+  Source: Physics prior derived from Fig 3 elevation-uncertainty analysis
+          (pseudorange uncertainty 3–5× higher below 15° than above 60°).
+          The 4:2:1 ratio is a direct discretisation of this measured pattern.
+  VERDICT: INTERNALLY CONSISTENT. The weights are not from a literature source
+           — they are the project's own contribution, derived from Fig 3.
+           This connection must remain explicit in all presentation and paper materials.
+
+CLAIM G6: "Training set: 18,477 epochs; test set: 6,159 epochs; total 24,636"
+  Draft location: Abstract; Section 3.4; Section 6 intro
+  ml_results.txt: "Total epochs: 24636 / Train: 18477 / Test: 6159"
+  VERDICT: VERIFIED. 75/25 split confirmed.
+
+FIGURE VERIFICATION — ML Experiment Figures:
+  fig_06_mlp_confusion_matrix.png
+    Draft reference: Section 6.1 — MLP confusion matrix
+    ml_results.txt confusion matrix:
+      MLP: [[2098  982] / [1045 2034]]
+      TP=2034, TN=2098, FP=982, FN=1045
+    VERDICT: FIGURE CONSISTENT with reported metrics.
+
+  fig_07_pinn_training_and_confusion.png
+    Draft reference: Section 6.2 — PINN training loss + confusion matrix
+    PINN: [[2148  932] / [1097 1982]]
+    Shows physics loss and data loss components during training.
+    VERDICT: FIGURE CONSISTENT with reported metrics.
+
+  fig_08_before_after_positioning_error.png
+    Draft reference: Section 6.3 — before/after positioning error comparison
+    Baseline → MLP/PINN retention → median and p95 improvement
+    VERDICT: CONSISTENT. Shows the 17% reduction narrative visually.
+
+RQ3 VERIFICATION (updated — includes original experiment):
+  Draft conclusion: "...MLP (ROC-AUC 0.732) and PINN (ROC-AUC 0.742) trained on
+    SDC2023 data confirm that multi-feature ML successfully ranks epoch reliability
+    in real urban conditions..."
+  Updated control sheet RQ3: "To what extent do multi-feature ML architectures —
+    both from the literature (GBDT, CNN+VMD, GA-BPNN) and trained in this study
+    (MLP, PINN) — outperform traditional filters..."
+  VERDICT: DIRECTLY ANSWERS. Literature evidence (GBDT 89%, GA-BPNN 25 m→4 m)
+           AND original evidence (MLP 0.732, PINN 0.742, 17% reduction) both cited.
+
+RQ4 VERIFICATION (updated — includes original experiment):
+  Draft conclusion: "...Retaining epochs classified as reliable by the MLP/PINN
+    rather than excluding them reduces error while preserving satellite count..."
+  VERDICT: DIRECTLY ANSWERS. The experiment demonstrates this empirically:
+           filtering epochs (not signals) preserves geometry while improving
+           the distribution of errors in retained epochs.
+
+================================================================================
+F) OVERALL QUALITY ASSESSMENT
+================================================================================
+
+Grounding: All major quantitative claims (89%, 70%, 25 m → 4 m, 0.01 Hz,
+           median 2.9 m, 95th 6.7 m, max 29 m) are traceable to specific
+           anchor papers or the dataset inventory. No unsupported statistics found.
+
+Argument coherence: The draft follows the writing control sheet core argument
+  verbatim: signal noise is non-Gaussian, C/N0 thresholds fail, multi-feature
+  ML corrects rather than excludes, PDOP is preserved. The argument is consistent
+  from Introduction through Conclusion.
+
+RQ coverage: All 4 RQs are explicitly stated in the Introduction and explicitly
+  answered in the Conclusion. The answers are quantified, not generic.
+
+Counterintuitive finding: The correction-beats-exclusion finding is prominently
+  placed in Sections 1, 5.1.2, 5.2, 6.1, and Conclusion. It is consistently
+  framed as the central contribution.
+
+Course concept demonstration: Section 3.2 and Table 1 explicitly map each AI
+  method to its course session. NotebookLM as RAG (Session 8) and 10-stage
+  workflow as agent pipeline (Session 9) are both named and explained.
+
+FINAL VERDICT: DRAFT IS READY FOR STAGE 10 (consistency check + final polish).
+               One reference numbering issue (Issue 6) must be resolved.
+               Figure callouts (Issue 1) to be added.
+               Reference placeholders (Issue 2) require author names for submission.

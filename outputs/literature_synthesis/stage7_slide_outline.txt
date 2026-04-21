@@ -1,0 +1,266 @@
+STAGE 7 — PRESENTATION SLIDE OUTLINE + SPEAKER SCRIPT
+Generated (revised): 2026-04-18
+Format: Streamlit Dashboard (primary) | HTML (option 2)
+Total slides: 6
+Revision note: Rewritten from original 12-slide structure to reflect the
+  completed three-legged project (RAG synthesis + Dataset Analysis + ML
+  Experiment) and the Physics Bridge that connects Parts 2 and 3.
+
+================================================================================
+SLIDE 01 — TITLE & PROJECT OVERVIEW
+================================================================================
+Heading:    AI-Assisted GNSS Reliability Assessment in Urban Environments
+Subheading: A three-part AI project:
+            · RAG synthesis of 13 papers via NotebookLM (Session 8)
+            · Analysis of 685,524 SDC2023 signal observations (Claude Code)
+            · Original MLP and PINN classifiers trained on 24,636 real
+              urban driving epochs (Session 3)
+
+Course badge:  Artificial Intelligence and Advanced Large Models — Final Project
+Institution:   MASTA | April 2026
+
+KPI strip (6 tiles):
+  13 Papers (RAG) | 685K (SDC2023) | 29 m (max error) |
+  −17% (error reduction) | 0.742 (PINN AUC) | Sessions 3+8+9
+
+Contribution flow (5 numbered steps):
+  Step 1 — RAG Literature Synthesis: NotebookLM processes 13 papers; 4
+            confirmed cross-paper claims extracted (Session 8).
+  Step 2 — Dataset Analysis: 685,524 SDC2023 observations characterised;
+            elevation-dependent uncertainty bands quantified.
+  Step 3 — Physics Bridge: Fig 3 uncertainty ratios (3–5× higher below 15°)
+            directly set PINN physics weights (4.0 : 2.0 : 1.0).
+  Step 4 — ML Experiment: MLP (AUC 0.732) and PINN (AUC 0.742) trained;
+            17% median error reduction confirmed (Session 3).
+  Step 5 — Course Demonstration: Sessions 3, 8, 9 concepts applied end-to-end.
+
+Speaker note:
+"This project has three parts, and they are deliberately connected. We started
+with 13 papers in NotebookLM — the RAG system from Session 8. That literature
+review told us which signal features matter and why C/N0 alone fails. Then we
+analysed a real dataset of 685,000 GNSS observations — and one chart from that
+analysis, the elevation-uncertainty plot, became the physics prior in our PINN.
+That direct link from data analysis to model design is the Physics Bridge. We
+then trained two classifiers on that same dataset, achieving a 17% reduction in
+median positioning error. The methodology is the message: three course concepts,
+one coherent engineering project."
+
+================================================================================
+SLIDE 02 — DATASET & SIGNAL QUALITY ANALYSIS
+================================================================================
+Heading:    SDC2023 Dataset: Repurposed for Reliability Assessment
+
+Context paragraph:
+  The Smartphone Decimeter Challenge 2023 is an accuracy competition — it
+  provides ground-truth positions to centimetre level. This project repurposes
+  it as a reliability study: the WLS positioning error at each epoch becomes
+  our reliability signal, and epochs exceeding the global median (3.18 m) are
+  proxy-labelled as high-risk. This transforms an accuracy dataset into a
+  reliability training set without requiring external NLOS labels.
+
+Figures:
+  Left chart  — Fig 1: WLS positioning error distribution
+                Insight: Median 2.9 m, p95 6.7 m, max 29 m — heavy right tail
+                confirms non-Gaussian error distribution.
+  Centre chart — Fig 2: C/N0 vs satellite elevation scatter (10,000 sample)
+                Insight: Wide C/N0 scatter at low elevation — C/N0 alone cannot
+                identify NLOS signals. High C/N0 ≠ reliable signal.
+  Right chart  — Fig 3: Pseudorange uncertainty by elevation band
+                Insight: Uncertainty 3–5× higher below 15° than above 60°.
+                PHYSICS BRIDGE: These ratios directly set the PINN weights
+                (Slide 03): below 15° → 4.0; 15–45° → 2.0; above 45° → 1.0.
+
+Speaker note:
+"The dataset is the 2023 Smartphone Decimeter Challenge — real California urban
+driving with survey-grade ground truth. But we are not competing for accuracy.
+We are using the error at each epoch as a proxy for reliability. The three charts
+tell a clear story. First: errors are not normally distributed — they have a long
+right tail up to 29 metres, which is why the 95th percentile matters more than
+the mean. Second: C/N0 is useless as a standalone discriminator — look at the
+scatter plot. Third — and this is the critical one: the right chart shows that
+pseudorange uncertainty is 3 to 5 times higher for satellites below 15 degrees
+elevation. That number — 3 to 5 times — is not discarded after this slide.
+It becomes the physics weights in our PINN."
+
+================================================================================
+SLIDE 03 — AI APPROACH: THREE PARTS
+================================================================================
+Heading:    The Three-Part AI Approach
+
+PART 1 — RAG Literature Synthesis (Session 8)
+  Tool: NotebookLM as a Retrieval-Augmented Generation system.
+  Input: 8 anchor papers + 5 second-tier papers (13 total), uploaded as PDFs.
+  Method: Structured query protocol across all 13 papers simultaneously;
+          NotebookLM returns only grounded, citation-backed answers.
+  4 Confirmed Cross-Paper Claims:
+    Claim ①: Multi-feature classifiers vastly outperform C/N0 thresholds.
+             Sources: Sun 2020, Li 2024, Huang 2025, Anchor 8.
+             → How this directed experiment: 11 multi-feature inputs used (not C/N0 alone).
+    Claim ②: Satellite exclusion degrades geometry (PDOP spike).
+             Sources: Sun 2020, Sun 2021, Li 2024.
+             → How this directed experiment: epoch retention, not signal exclusion.
+    Claim ③: GBDT achieves 89% three-class accuracy (Sun 2020).
+             → How this directed experiment: MLP/PINN binary classifier as comparable benchmark.
+    Claim ④: GA-BPNN reduces smartphone error from 25 m to under 4 m (Huang 2025).
+             → How this directed experiment: validates that neural networks are
+               appropriate for smartphone GNSS error correction.
+
+PART 2 — Dataset Analysis (Claude Code)
+  Dataset: SDC2023, device_gnss.csv, 685,524 Raw observations, 15 sessions.
+  Proxy label: WLS error > 3.18 m (global median) = high-risk (label 1).
+  Key findings: elevation-uncertainty band ratios (Fig 3), C/N0 insufficiency
+  (Fig 2), satellite count correlation with error (Fig 5).
+  PHYSICS BRIDGE: Fig 3 uncertainty ratios → PINN physics weights.
+
+PART 3 — MLP and PINN Classifiers (Session 3)
+  Features (11): mean C/N0, median C/N0, mean elevation, satellite count,
+    n_low/mid/high elevation, pseudorange uncertainty stats, PDOP proxy.
+  Label: binary — epoch error above/below global median (3.18 m).
+  Train / test split: 18,477 / 6,159 epochs.
+
+  MLP Architecture:
+    3 hidden layers: 64 → 32 → 16 neurons, ReLU, Dropout 0.2, Adam.
+    Loss: binary cross-entropy.
+    Result: Accuracy 67.1%, ROC-AUC 0.732.
+
+  PINN Architecture:
+    Identical MLP backbone + physics loss term:
+      L = L_cross-entropy + 0.25 × MSE(predicted risk, physics_prior)
+    Physics risk = (n<15° × 4.0 + n15-45° × 2.0 + n>45° × 1.0) / (n × 4.0)
+    Weights come directly from Fig 3 (Physics Bridge).
+    Result: Accuracy 67.1%, Precision 68.0%, ROC-AUC 0.742.
+
+Speaker note:
+"Slide 3 is where the three parts come together. Part 1 — the literature told
+us what to build and why. Part 2 — the dataset told us what the physics looks
+like. Part 3 — we built two classifiers, one that uses the standard cross-entropy
+loss and one that adds a physics penalty term derived directly from Part 2.
+The PINN is not a separate idea — it is the Physics Bridge made into code."
+
+================================================================================
+SLIDE 04 — ML RESULTS
+================================================================================
+Heading:    Classification Results: MLP and PINN Performance
+
+Left panel — Bar chart: Accuracy, F1, Precision, Recall, ROC-AUC for MLP vs PINN
+  Key takeaways:
+    • PINN achieves higher ROC-AUC (0.742 vs 0.732) — physics loss improves ranking
+    • PINN achieves higher precision (68.0% vs 67.4%) — fewer false alarms
+    • Accuracy is similar (both 67.1%) — physics constraint shifts confidence
+      calibration without sacrificing overall accuracy
+
+Centre/right panels — Confusion matrices (MLP and PINN side by side)
+  MLP:  TP=2034, TN=2098, FP=982, FN=1045
+  PINN: TP=1982, TN=2148, FP=932, FN=1097
+  Key takeaway: PINN reduces false positives (fewer bad epochs retained as good).
+
+Speaker note:
+"The results are honest. We are not claiming to solve GNSS. What we are showing
+is that a neural network trained on 11 signal features can usefully rank which
+epochs are reliable — with an AUC of 0.74, which is well above random chance.
+The PINN does this slightly better because the physics prior tells it what to
+expect from a purely geometric standpoint — and when the model's prediction
+agrees with the physics, it is rewarded. The confusion matrices are here to be
+transparent: there are false positives and false negatives. We are not hiding them."
+
+================================================================================
+SLIDE 05 — POSITIONING ERROR IMPROVEMENT
+================================================================================
+Heading:    Effect on Positioning: Before and After ML-Guided Filtering
+
+Layout:
+  Top: Before / after error distribution (Fig 8 — KDE curves, box plots, or CDFs)
+  Bottom: Summary table
+
+Summary table:
+  Metric              | Baseline (all) | MLP retained | PINN retained
+  Median error (m)    |     3.18       |    2.63      |    2.64
+  Mean error (m)      |     7.15       |    2.95      |    2.95
+  95th pct error (m)  |     8.11       |    5.73      |    5.72
+  Improvement (median)|      —         |   −17.5%     |   −17.0%
+
+Key insight boxes:
+  Box 1: "17% median improvement — the classifier correctly identifies which
+          epochs have inflated WLS solutions."
+  Box 2: "95th percentile drops by 2.4 m — extreme outlier suppression is the
+          primary reliability gain."
+  Box 3: "MLP and PINN produce nearly identical error distributions — the physics
+          constraint improves AUC confidence ranking, not epoch-level accuracy."
+
+Satellite count chart (Fig 5, right panel — from dataset analysis):
+  Shows: fewer visible satellites → higher positioning error.
+  Caption: "This validates Claim ② from the literature (Slide 03): satellite
+            exclusion is costly. The ML approach retains epochs rather than
+            discarding signals — preserving the satellite count."
+
+Speaker note:
+"This is the payoff slide. The 17% reduction in median error looks modest —
+but remember the baseline is already the median. The large gain is at the tail:
+the 95th percentile drops from 8.1 to 5.7 metres. For reliability, which is
+about bounding the worst case, this is exactly what matters. And notice the
+satellite count chart below: fewer satellites means worse positioning. Our ML
+approach retains epochs classified as reliable and discards epochs as a whole —
+it does not remove individual satellite signals, so it does not destroy geometry."
+
+================================================================================
+SLIDE 06 — COURSE CONNECTIONS & CONCLUSION
+================================================================================
+Heading:    Course Concepts Demonstrated + Project Conclusions
+
+Course Concepts Block (table):
+  Course Session | Concept Applied | How Applied in This Project
+  Session 3 — Classical ML  | GBDT, SVM from literature as contrast baselines
+  Session 3 — Neural Networks | MLP trained end-to-end on SDC2023 (ROC-AUC 0.732)
+  Session 3 — Physics-Informed NNs | PINN with elevation-uncertainty physics loss (AUC 0.742)
+  Session 8 — RAG | NotebookLM synthesises 13 papers; 4 confirmed cross-paper claims
+  Session 9 — Agent Pipeline | Structured 12-stage workflow: NotebookLM → Claude Code → Claude
+
+Research Questions Answered:
+  RQ1: Dense urban factors (multipath, NLOS, limited visibility) + smartphone
+       hardware (linear polarisation, duty-cycling) → compounding degradation.
+       Dataset confirms: errors up to 29 m, p95 = 6.7 m.
+  RQ2: C/N0 alone is deceptive. Glass reflections produce NLOS signals with
+       higher C/N0 than genuine LOS — confirmed by 4 anchor papers + Fig 2.
+  RQ3: Multi-feature ML outperforms single-feature thresholds. GBDT 89% accuracy
+       (Sun 2020); MLP AUC 0.732; PINN AUC 0.742 — all on multi-feature inputs.
+  RQ4: Epoch retention (not signal exclusion) preserves satellite geometry.
+       17% median error reduction, p95 compressed from 8.11 m to 5.73 m.
+
+Contribution (2 sentences):
+  "This project delivers three connected outputs: a RAG-grounded synthesis of
+   13 papers, a characterisation of SDC2023 signal reliability behaviour, and
+   original MLP and PINN classifiers that reduce median positioning error by 17%.
+   The Physics Bridge — translating measured elevation-uncertainty ratios directly
+   into PINN loss weights — demonstrates how dataset analysis, literature synthesis,
+   and model design can be unified in a single coherent engineering workflow."
+
+Speaker note:
+"To close: this project answers four research questions with real data and 13
+papers. It is not a simulation — these are real California smartphone drives.
+The central finding, from both the literature and our own experiment, is
+consistent: do not discard NLOS signals. Correct them, weight them, or filter
+the affected epochs. The way we produced this project — RAG synthesis,
+dataset analysis, physics-informed model design — is itself the demonstration
+of what this course taught us. Sessions 3, 8, and 9 are not abstract concepts.
+They are the steps we followed."
+
+================================================================================
+FIGURE PLACEMENT SUMMARY
+================================================================================
+  Slide 01  → No figures (KPI strip, contribution flow)
+  Slide 02  → Fig 1 (error distribution), Fig 2 (C/N0 vs elevation),
+               Fig 3 (pseudorange uncertainty by elevation band — Physics Bridge)
+  Slide 03  → No figures (text cards: RAG claims, MLP/PINN architecture)
+  Slide 04  → Fig 6 (MLP confusion matrix + metrics),
+               Fig 7 (PINN training + confusion matrix)
+  Slide 05  → Fig 8 (before/after error distributions),
+               Fig 5 right panel (satellite count vs error — from dataset analysis)
+  Slide 06  → No figures (course table, RQ answers, contribution statement)
+
+================================================================================
+KEY CONNECTIONS (carry into all presentation revisions)
+================================================================================
+  Physics Bridge:  Fig 3 uncertainty bands (Slide 02) → PINN weights (Slide 03)
+  Literature → Experiment: 4 RAG claims (Slide 03) directed experiment design
+  Claim ② validation:  Satellite count vs error (Slide 05) confirms PDOP argument
+  Three-legged stool:  RAG (Session 8) + Dataset (Claude Code) + MLP/PINN (Session 3)

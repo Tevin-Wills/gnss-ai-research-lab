@@ -1,0 +1,25 @@
+STAGE 2 — PAPER ROLE MAP
+Generated: 2026-04-17
+NotebookLM Notebook: GNSS AI - Reliability Assessment in Degraded Environments (8b4a2508)
+Note ID saved in NotebookLM: Stage 2 - Paper Role Map (02f2a488)
+
+================================================================================
+
+| Paper | Primary Role | Secondary Role | Target Section | Most Citable Claim |
+|-------|-------------|----------------|----------------|--------------------|
+| GBDT classifier (Sun 2020) | AI method | mitigation baseline | Results comparison | GBDT using C/N0, pseudorange residuals, and elevation angle achieves 89% classification accuracy, significantly outperforming single-feature thresholds and baseline ML models |
+| Systematic Review (Anchor 8) | problem framing | mitigation baseline | Introduction | ML techniques consistently outperform traditional non-ML baseline models across a wide variety of GNSS applications (2000-2021 review) |
+| ML GPS code phase (Sun 2021) | AI method | urban GNSS degradation | Methods background | Directly predicting and correcting pseudorange error magnitude via GBDT improves 3D positioning accuracy by over 70% in urban environments |
+| PPP-RTK MLP (Li 2024) | AI method | urban GNSS degradation | Methods background | MLP-based NLOS detector integrated into a stochastic weighting scheme significantly enhances PPP-RTK positioning availability and accuracy in dense urban settings |
+| GA-BPNN smartphone (Huang 2025) | smartphone GNSS | AI method | Results comparison | GA-BPNN mapping Doppler/C/N0/PDOP features reduces dynamic smartphone 3D positioning error from ~25 m to under 4 m |
+| LOS/NLOS classifier (Lyu & Gao 2020) | urban GNSS degradation | AI method | Methods background | SVM classifier + Huber M-estimator provides accurate initial position guess required for 3D GNSS shadow matching in deep urban canyons |
+| CNN-VMD NLOS smartphone (Anchor 7) | smartphone GNSS | AI method | Methods background | NLOS errors in smartphones exhibit low-frequency spectral characteristics at ~0.01 Hz, isolatable and correctable via VMD following CNN detection |
+| Reliable localization (Gupta & Gao 2024) | reliability and integrity | AI method | Discussion | Particle filter with GMM likelihood captures multimodal uncertainty enabling integrity monitoring and fault-robust localization under multiple simultaneous GNSS failures |
+
+================================================================================
+CITATION GUIDE SUMMARY
+
+Introduction:      Systematic Review (framing) + Reliable localization (problem severity)
+Methods background: ML GPS code phase + PPP-RTK MLP + LOS/NLOS classifier + CNN-VMD NLOS
+Results comparison: GBDT classifier + GA-BPNN smartphone
+Discussion:        Reliable localization (integrity) + Systematic Review (broader context)

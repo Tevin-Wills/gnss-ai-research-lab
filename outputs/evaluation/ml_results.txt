@@ -1,0 +1,47 @@
+=================================================================
+ML EXPERIMENT RESULTS — GNSS Reliability Classification
+=================================================================
+
+STUDY DESIGN
+  Dataset        : SDC2023 (Smartphone Decimeter Challenge 2023)
+  Total epochs   : 24636
+  Train / Test   : 18477 / 6159
+  Label threshold: positioning error > 3.18 m (global median)
+  Features       : 11 epoch-aggregated signal features
+  Models         : MLP (Session 3) and PINN (Session 3)
+
+MODEL ARCHITECTURES
+  MLP  : 3 hidden layers (64→32→16), ReLU, Dropout 0.2, Adam
+         Loss: binary cross-entropy
+  PINN : same backbone + physics loss
+         Physics prior: elevation-weighted risk score (Section 4)
+         Loss: cross-entropy + λ·MSE(pred, physics_prior)  λ=0.25
+
+CLASSIFICATION RESULTS (test set)
+  Metric              MLP       PINN
+  ----------------------------------
+  Accuracy         0.6709     0.6706
+  F1 Score         0.6674     0.6614
+  Precision        0.6744     0.6802
+  Recall           0.6606     0.6437
+  ROC-AUC          0.7316     0.7421
+
+POSITIONING ERROR (test epochs, metres)
+  Baseline (all) : median=3.18  mean=7.15  p95=8.11
+  MLP  retained  : median=2.63  mean=2.95  p95=5.73  reduction=+17.5%
+  PINN retained  : median=2.64  mean=2.95  p95=5.72  reduction=+17.0%
+
+CONFUSION MATRICES
+  MLP:
+    [[2098  982]
+ [1045 2034]]
+  PINN:
+    [[2148  932]
+ [1097 1982]]
+
+FIGURES GENERATED
+  fig_06_mlp_confusion_matrix.png
+  fig_07_pinn_training_and_confusion.png
+  fig_08_before_after_positioning_error.png
+
+=================================================================

@@ -1,0 +1,112 @@
+STAGE 6 — WRITING CONTROL SHEET
+Generated: 2026-04-17
+NotebookLM Notebook: GNSS AI - Reliability Assessment in Degraded Environments (8b4a2508)
+Note ID saved in NotebookLM: Stage 6 - Writing Control Sheet (d39e1f07)
+
+ALL DRAFTING MUST FOLLOW THIS DOCUMENT. DO NOT BEGIN WRITING BEFORE THIS IS COMPLETE.
+
+================================================================================
+1. FINAL PROJECT OBJECTIVE
+================================================================================
+To systematically evaluate the capability of multi-feature AI algorithms to enhance
+the reliability of smartphone GNSS positioning in degraded urban environments by
+detecting, predicting, and actively correcting non-line-of-sight (NLOS) and
+multipath errors.
+
+================================================================================
+2. REFINED RESEARCH QUESTIONS
+================================================================================
+RQ1: How do dense urban environmental factors and specific smartphone hardware
+     limitations (linearly polarized antennas, duty-cycling) combine to degrade
+     GNSS reliability, as evidenced by high pseudorange uncertainty and extreme
+     C/N0 variations?
+
+RQ2: Why are traditional single-feature metrics (C/N0 alone) and conventional
+     geometric baselines fundamentally insufficient for robust LOS/NLOS
+     classification in urban canyons?
+
+RQ3: To what extent do multi-feature ML architectures — both from the literature
+     (GBDT, CNN+VMD, GA-BPNN) and trained in this study (MLP, PINN) — outperform
+     traditional stochastic and geometric filters in modelling complex, non-Gaussian
+     positioning errors?
+
+RQ4: How does active correction or down-weighting of NLOS signals via AI —
+     rather than outright exclusion — preserve satellite geometry (PDOP) and
+     improve the overall bounded reliability of the final positioning solution?
+
+================================================================================
+3. CORE ARGUMENT (3-4 sentences — use verbatim as paper spine)
+================================================================================
+Standard GNSS positioning in urban canyons suffers from severe multipath and NLOS
+errors, a problem heavily exacerbated by smartphone hardware constraints and the
+inadequacy of traditional, single-feature filters. To address this, this project
+synthesises six multi-feature AI architectures from the literature — ensemble
+trees, neural networks, and particle filters — and trains two original classifiers
+(MLP and PINN) directly on 685,524 signal observations from the 2023 Smartphone
+Decimeter Challenge dataset, with the PINN embedding a physics constraint derived
+from the measured elevation-uncertainty relationship (Fig 3). The original
+experiment confirms the literature finding: multi-feature ML (ROC-AUC up to 0.742)
+successfully ranks epoch reliability, reducing median positioning error by 17%
+(3.18 m → 2.63 m) and compressing the 95th percentile from 8.11 m to 5.73 m by
+retaining only epochs predicted reliable. Ultimately, both the literature synthesis
+and the experiment confirm that actively retaining and weighting uncertain signals
+outperforms outright exclusion, preserving satellite geometry and minimising
+extreme positioning errors.
+
+================================================================================
+4. DEFINITION OF RELIABILITY (anchor in every section that uses the term)
+================================================================================
+In this project, "reliability" is defined as the GNSS system's capability to
+consistently bound positioning errors within safe operational limits — specifically
+compressing the 95th percentile error (currently 6.7 m in the dataset) and
+eliminating extreme outliers (up to 29 m) caused by simultaneous multi-satellite
+faults. It extends beyond average accuracy (the 2.9 m median) by emphasising
+integrity: the system's ability to monitor its own trustworthiness, maintain a
+strong geometric distribution of visible satellites (PDOP), and provide a
+dependable navigation solution despite severe urban signal blockage and inherent
+smartphone hardware ceilings such as linear polarization.
+
+================================================================================
+5. CONTRIBUTION STATEMENT
+================================================================================
+This project demonstrates that in dense urban environments, simply discarding
+detected NLOS signals is counterproductive because it dangerously degrades
+satellite geometry and spikes the PDOP worse than the initial error. It makes
+three connected contributions: (1) a RAG-based synthesis of 13 peer-reviewed
+papers establishing that multi-feature AI consistently outperforms single-feature
+thresholds for NLOS detection; (2) an analysis of 685,524 SDC2023 signal
+observations characterising elevation-dependent pseudorange uncertainty (3–5×
+higher below 15° than above 60°) and the geometry cost of satellite exclusion;
+and (3) original training and evaluation of an MLP (ROC-AUC 0.732) and a
+Physics-Informed Neural Network (PINN, ROC-AUC 0.742) that embeds the measured
+uncertainty ratios as a differentiable physics constraint, achieving a 17% median
+error reduction (3.18 m → 2.63 m) and compressing the 95th percentile from
+8.11 m to 5.73 m. Ultimately, this paper provides a practical framework and
+experimental evidence establishing how AI bridges the critical gap between flawed
+smartphone hardware ceilings and the stringent integrity requirements necessary
+for safe urban navigation.
+
+PHYSICS BRIDGE (key connection between Parts 2 and 3):
+  The elevation-dependent uncertainty measurement from Fig 3 (Part 2 — Dataset
+  Analysis) directly sets the weights used in the PINN physics risk score (Part 3):
+    below 15°  → weight 4.0  (highest uncertainty, 3–5× ratio)
+    15–45°     → weight 2.0  (intermediate)
+    above 45°  → weight 1.0  (baseline)
+  This is not an arbitrary design choice — it is a measured, data-driven prior
+  embedded as a differentiable constraint in the PINN training loss.
+
+================================================================================
+CITATION ANCHORS (carry into all drafting)
+================================================================================
+  - Gupta & Gao 2024   → integrity monitoring, multi-fault particle filter
+  - Li 2024            → PPP-RTK MLP, stochastic weighting
+  - Sun 2021           → direct pseudorange error prediction via GBDT
+  - Sun 2020           → GBDT signal classification, 89% accuracy
+  - Huang 2025         → GA-BPNN, 25m → 4m error reduction on smartphones
+  - Lyu & Gao 2020     → SVM + shadow matching
+  - Anchor 7 (CNN-VMD) → 0.01 Hz NLOS spectral isolation
+  - Anchor 8 (Review)  → broad framing of ML for GNSS
+  - Yozevitch 2016     → historical foundation, probabilistic LOS scoring
+  - Smartphone review  → hardware ceilings, Android 7 inflection
+  - 3D mapping         → AARP lightweight geometry baseline
+  - PDR/GNSS           → FGO future-work sensor fusion
